@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Combat Coach — Web MVP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/three@0.156.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.156.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://unpkg.com/three@0.156.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">CC</div>
+    <div>
+      <h1>Combat Coach</h1>
+      <div class="tagline">Camera-powered training. Level up. Get strong.</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left card">
+      <div class="panel" id="intro">
+        <h2 id="greet">Ready to train?</h2>
+        <p class="muted">Allow camera for live feedback. If you prefer, skip and answer 5 quick questions.</p>
+
+        <div class="controls">
+          <button id="btnCamera" class="btn primary">Allow Camera</button>
+          <button id="btnSkip" class="btn ghost">Skip</button>
+          <button id="btnReset" class="btn ghost">Reset</button>
+        </div>
+
+        <div id="cameraWrap" class="cameraWrap hidden">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="scanStatus" class="muted small">Waiting for scan...</div>
+        </div>
+
+        <div id="questions" class="hidden">
+          <form id="qform">
+            <input id="name" placeholder="Name (optional)" />
+            <input id="age" type="number" placeholder="Age" required />
+            <input id="height" type="number" placeholder="Height (cm)" required />
+            <input id="weight" type="number" placeholder="Weight (kg)" required />
+            <select id="goal" required>
+              <option value="">Choose goal</option>
+              <option value="lose">Lose fat</option>
+              <option value="build">Build muscle</option>
+              <option value="martial">Learn martial arts</option>
+              <option value="general">General fitness</option>
+            </select>
+            <input id="injury" placeholder="Any injuries? (type 'none')" />
+            <div class="controls">
+              <button type="submit" class="btn primary">Get Plan</button>
+              <button type="button" id="btnBack" class="btn ghost">Back</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="sessionPanel" class="hidden">
+          <div class="planHeader">
+            <div>
+              <strong>Level</strong> <span id="level">1</span>
+            </div>
+            <div class="xpbar">
+              <div id="xpFill" class="xpFill" style="width:0%"></div>
+            </div>
+            <div id="xpText" class="small muted">0/100 XP</div>
+          </div>
+
+          <div id="todayPlan" class="planList"></div>
+
+          <div class="controls" style="margin-top:12px">
+            <button id="startSession" class="btn primary">Start Session</button>
+            <button id="endSession" class="btn ghost">End Session</button>
+          </div>
+
+          <div class="feedback small muted">After workout: <button id="fb_easy" class="pill">Too easy</button> <button id="fb_ok" class="pill">Good</button> <button id="fb_hard" class="pill">Too hard</button></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right card">
+      <div id="threeWrap" class="threeWrap"></div>
+
+      <div class="card founder founderAnim">
+        <div class="founderLeft">
+          <img id="founderImg" src="assets/founder.jpg" alt="Founder">
+        </div>
+        <div class="founderRight">
+          <div class="small">Our Founder</div>
+          <div class="founderText">This idea was developed entirely by Uzair, solo, with the assistance of AI technology. No team. No funding.</div>
+        </div>
+      </div>
+
+      <div class="card small muted" style="margin-top:12px">
+        <div>Privacy: scanning runs in your browser. Upload only if you opt in.</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <button id="buyBtn" class="btn primary">Unlock $10 (demo)</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer muted">Deploy to GitHub Pages for camera to work (HTTPS).</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
